@@ -1,42 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270">
-  <title>Sergi Castarnado's profile console</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360">
+  <title>Sergi Castarnado — from source code to shipped software</title>
   <defs>
-    <clipPath id="frame"><rect x="1" y="1" width="758" height="268" rx="22"/></clipPath>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#d9eaee"/>
+    <clipPath id="frame"><rect x="1" y="1" width="758" height="358" rx="25"/></clipPath>
+    <radialGradient id="violet">
+      <stop stop-color="#9e95ff" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#9e95ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan">
+      <stop stop-color="#79ddef" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#79ddef" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#b9c5e1" opacity=".72"/>
     </pattern>
+    <linearGradient id="progress"><stop stop-color="#5938aa"/><stop offset="1" stop-color="#08746b"/></linearGradient>
   </defs>
   <style>
-    .scan { opacity: 0; }
+    .mono { font-family: ui-monospace, Consolas, monospace; }
+    .token { opacity: 0; }
     @media (prefers-reduced-motion: no-preference) {
-      .scan { animation: trace 2.4s ease-in-out 2; }
-      @keyframes trace {
-        0% { stroke-dashoffset: 735; opacity: 0; }
-        14%, 72% { opacity: 1; }
-        100% { stroke-dashoffset: 0; opacity: 0; }
+      .token { animation: compile 3.8s .35s ease-in-out 2; }
+      .source { animation: focus 3.8s .35s ease-in-out 2; }
+      .build { animation: focus 3.8s 1.15s ease-in-out 2; }
+      .ship { animation: focus 3.8s 2s ease-in-out 2; }
+      @keyframes compile {
+        0% { transform: translateX(0); opacity: 0; }
+        12%, 63% { opacity: 1; }
+        78%, 100% { transform: translateX(232px); opacity: 0; }
+      }
+      @keyframes focus {
+        0%, 60%, 100% { opacity: 0; }
+        14%, 35% { opacity: .8; }
       }
     }
   </style>
   <g clip-path="url(#frame)">
-    <path d="M0 0h760v270H0z" fill="#f4f9fa"/>
-    <path d="M0 46h760v224H0z" fill="url(#grid)"/>
-    <path d="M0 0h760v46H0z" fill="#e4f0f3"/>
-    <path d="M0 46h760" stroke="#acc3cb"/>
+    <path d="M0 0h760v360H0z" fill="#edf1ff"/>
+    <ellipse cx="153" cy="21" rx="461" ry="248" fill="url(#violet)"/>
+    <ellipse cx="670" cy="282" rx="382" ry="287" fill="url(#cyan)"/>
+    <path d="M0 0h760v360H0z" fill="url(#grid)" opacity=".55"/>
+    <path d="M0 45h760M475 45v88h285M0 332h760" fill="none" stroke="#b9c5e1" opacity=".56"/>
   </g>
-  <rect x="1" y="1" width="758" height="268" rx="22" fill="none" stroke="#acc3cb" stroke-width="2"/>
-  <g fill="#075e58">
-    <circle cx="26" cy="24" r="4"/>
-    <circle cx="42" cy="24" r="4" opacity=".65"/>
-    <circle cx="58" cy="24" r="4" opacity=".4"/>
-  </g>
-  <g font-family="ui-monospace, Consolas, monospace">
-    <text x="79" y="30" fill="#3c5a68" font-size="17">scastarnado / profile</text>
-    <text x="36" y="94" fill="#075e58" font-size="24">$ whoami</text>
-    <text x="34" y="155" fill="#142b36" font-size="52" font-weight="700">Sergi Castarnado</text>
-    <text x="36" y="193" fill="#3c5a68" font-size="24">APIs · desktop tools · games</text>
-  </g>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M36 232H473l12-12 15 23 14-38 17 27h193" stroke="#c0d8dd" stroke-width="3"/>
-    <path class="scan" d="M36 232H473l12-12 15 23 14-38 17 27h193" stroke="#075e58" stroke-width="3" stroke-dasharray="86 735"/>
+  <rect x="1" y="1" width="758" height="358" rx="25" fill="none" stroke="#b9c5e1" stroke-width="2"/>
+  <g class="mono">
+    <text x="34" y="29" fill="#5938aa" font-size="16" font-weight="700">&lt;/&gt;</text>
+    <text x="86" y="29" fill="#485674" font-size="15">scastarnado / workspace</text>
+    <text x="31" y="103" fill="#17203a" font-size="51" font-weight="700" font-family="system-ui, sans-serif">Sergi Castarnado</text>
+    <text x="34" y="130" fill="#485674" font-size="19">APIs · desktop tools · games</text>
+
+    <rect x="34" y="154" width="390" height="165" rx="13" fill="#ffffff" stroke="#b9c5e1"/>
+    <path d="M34 188h390M77 188v131" stroke="#b9c5e1"/>
+    <text x="50" y="176" fill="#145bb4" font-size="15" font-weight="700">TS</text>
+    <text x="78" y="176" fill="#17203a" font-size="15">workspace.ts</text>
+    <path d="M49 187h133" stroke="#5938aa" stroke-width="2"/>
+    <rect class="source" x="79" y="225" width="343" height="26" fill="#9e95ff" opacity="0"/>
+    <g fill="#485674" font-size="14">
+      <text x="52" y="216">1</text><text x="52" y="242">2</text>
+      <text x="52" y="264">3</text><text x="52" y="286">4</text><text x="52" y="308">5</text>
+    </g>
+    <g fill="#17203a" font-size="17" xml:space="preserve">
+      <text x="92" y="216"><tspan fill="#5938aa">export const</tspan> workspace = {</text>
+      <text x="92" y="242">  web: <tspan fill="#08746b">"developer APIs"</tspan>,</text>
+      <text x="92" y="268">  desktop: <tspan fill="#08746b">"Windows tools"</tspan>,</text>
+      <text x="92" y="286">  games: <tspan fill="#08746b">"Unity prototypes"</tspan>,</text>
+      <text x="92" y="308">};</text>
+    </g>
+
+    <rect x="454" y="154" width="272" height="165" rx="13" fill="#ffffff" stroke="#b9c5e1"/>
+    <path d="M454 188h272" stroke="#b9c5e1"/>
+    <text x="470" y="176" fill="#17203a" font-size="15">Build pipeline</text>
+    <path d="M477 239h226" stroke="#b9c5e1" stroke-width="2"/>
+    <path d="M477 239h226" stroke="url(#progress)" stroke-width="2" opacity=".6"/>
+    <circle class="token" cx="474" cy="239" r="5" fill="#08746b"/>
+    <circle class="build" cx="590" cy="239" r="26" fill="none" stroke="#145bb4" stroke-width="2" opacity="0"/>
+    <circle class="ship" cx="690" cy="239" r="26" fill="none" stroke="#08746b" stroke-width="2" opacity="0"/>
+    <g fill="#ffffff" stroke-width="1.5">
+      <rect x="472" y="221" width="36" height="36" rx="9" stroke="#5938aa"/>
+      <rect x="572" y="221" width="36" height="36" rx="9" stroke="#145bb4"/>
+      <rect x="672" y="221" width="36" height="36" rx="9" stroke="#08746b"/>
+    </g>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+      <path d="m486 233-6 6 6 6m8-12 6 6-6 6" stroke="#5938aa"/>
+      <path d="m590 229 9 5v10l-9 5-9-5v-10zm-9 5 9 5 9-5m-9 5v10" stroke="#145bb4"/>
+      <path d="m682 239 5 5 11-11" stroke="#08746b"/>
+    </g>
+    <g text-anchor="middle" fill="#485674" font-size="15">
+      <text x="490" y="286">source</text><text x="590" y="286">build</text><text x="690" y="286">ship</text>
+    </g>
   </g>
 </svg>

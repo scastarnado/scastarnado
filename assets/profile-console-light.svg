@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="270" viewBox="0 0 760 270">
+  <title>Sergi Castarnado's profile console</title>
+  <defs>
+    <clipPath id="frame"><rect x="1" y="1" width="758" height="268" rx="22"/></clipPath>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#d9eaee"/>
+    </pattern>
+  </defs>
+  <style>
+    .scan { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .scan { animation: trace 2.4s ease-in-out 2; }
+      @keyframes trace {
+        0% { stroke-dashoffset: 735; opacity: 0; }
+        14%, 72% { opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+    }
+  </style>
+  <g clip-path="url(#frame)">
+    <path d="M0 0h760v270H0z" fill="#f4f9fa"/>
+    <path d="M0 46h760v224H0z" fill="url(#grid)"/>
+    <path d="M0 0h760v46H0z" fill="#e4f0f3"/>
+    <path d="M0 46h760" stroke="#acc3cb"/>
+  </g>
+  <rect x="1" y="1" width="758" height="268" rx="22" fill="none" stroke="#acc3cb" stroke-width="2"/>
+  <g fill="#075e58">
+    <circle cx="26" cy="24" r="4"/>
+    <circle cx="42" cy="24" r="4" opacity=".65"/>
+    <circle cx="58" cy="24" r="4" opacity=".4"/>
+  </g>
+  <g font-family="ui-monospace, Consolas, monospace">
+    <text x="79" y="30" fill="#3c5a68" font-size="17">scastarnado / profile</text>
+    <text x="36" y="94" fill="#075e58" font-size="24">$ whoami</text>
+    <text x="34" y="155" fill="#142b36" font-size="52" font-weight="700">Sergi Castarnado</text>
+    <text x="36" y="193" fill="#3c5a68" font-size="24">APIs · desktop tools · games</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 232H473l12-12 15 23 14-38 17 27h193" stroke="#c0d8dd" stroke-width="3"/>
+    <path class="scan" d="M36 232H473l12-12 15 23 14-38 17 27h193" stroke="#075e58" stroke-width="3" stroke-dasharray="86 735"/>
+  </g>
+</svg>
